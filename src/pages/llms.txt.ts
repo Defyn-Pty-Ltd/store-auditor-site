@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
   const general = sorted.filter((p) => p.data.category === "general");
 
   const line = (p: (typeof sorted)[number]) =>
-    `- [${p.data.title}](https://storeauditor.au/insights/${p.slug}): ${p.data.description}`;
+    `- [${p.data.title}](https://storeauditor.au/insights/${p.id}): ${p.data.description}`;
 
   const lines: string[] = [
     "# Store Auditor",

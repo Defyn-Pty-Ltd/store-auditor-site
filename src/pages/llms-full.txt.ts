@@ -32,13 +32,13 @@ export const GET: APIRoute = async () => {
     const publishedYMD = post.data.publishedDate.toISOString().slice(0, 10);
     lines.push(`## ${post.data.title}`);
     lines.push("");
-    lines.push(`URL: https://storeauditor.au/insights/${post.slug}`);
+    lines.push(`URL: https://storeauditor.au/insights/${post.id}`);
     lines.push(`Published: ${publishedYMD}`);
     lines.push(`Category: ${post.data.category}`);
     lines.push(`Primary keyword: ${post.data.primaryKeyword}`);
     lines.push(`Description: ${post.data.description}`);
     lines.push("");
-    lines.push(post.body.trim());
+    lines.push((post.body ?? "").trim());
     lines.push("");
     lines.push("---");
     lines.push("");
