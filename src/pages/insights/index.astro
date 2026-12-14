@@ -77,7 +77,7 @@ const blogSchema = {
             {posts.map((post) => (
               <article class="post-card">
                 <a
-                  href={`/insights/${post.slug}`}
+                  href={`/insights/${post.id}`}
                   class="post-card-link"
                   aria-label={post.data.title}
                 />

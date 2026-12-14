@@ -1,12 +1,12 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import BaseLayout from "~/layouts/BaseLayout.astro";
 import CtaBlock from "~/components/CtaBlock.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("insights", ({ data }) => !data.draft);
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const { data } = post;
 
 const publishedISO = data.publishedDate.toISOString();
@@ -28,7 +28,7 @@ const formatDate = (d: Date) =>
     day: "numeric",
   });
 
-const url = `https://storeauditor.au/insights/${post.slug}`;
+const url = `https://storeauditor.au/insights/${post.id}`;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -42,7 +42,7 @@ const articleSchema = {
   inLanguage: "en-AU",
   keywords: [data.primaryKeyword, ...(data.secondaryKeywords ?? [])].join(", "),
   articleSection: data.category,
-  wordCount: post.body.split(/\s+/).filter(Boolean).length,
+  wordCount: (post.body ?? "").split(/\s+/).filter(Boolean).length,
   author: {
     "@type": "Organization",
     name: "Defyn Digital",
@@ -88,7 +88,7 @@ const breadcrumbSchema = {
 // Pull 3 related posts (same category, exclude self)
 const allPosts = await getCollection("insights", ({ data }) => !data.draft);
 const related = allPosts
-  .filter((p) => p.slug !== post.slug && p.data.category === data.category)
+  .filter((p) => p.id !== post.id && p.data.category === data.category)
   .sort(
     (a, b) =>
       new Date(b.data.publishedDate).getTime() -
@@ -156,7 +156,7 @@ const related = allPosts
             <h2 class="related-heading">More from Insights</h2>
             <div class="related-grid">
               {related.map((p) => (
-                <a class="related-card" href={`/insights/${p.slug}`}>
+                <a class="related-card" href={`/insights/${p.id}`}>
                   <span class:list={["category", `category-${p.data.category}`]}>
                     {p.data.category}
                   </span>

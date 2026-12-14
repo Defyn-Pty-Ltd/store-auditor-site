@@ -24,7 +24,7 @@ export const GET: APIRoute = async (context) => {
       title: post.data.title,
       pubDate: post.data.publishedDate,
       description: post.data.description,
-      link: `/insights/${post.slug}/`,
+      link: `/insights/${post.id}/`,
       categories: [post.data.category],
     })),
     customData: [
