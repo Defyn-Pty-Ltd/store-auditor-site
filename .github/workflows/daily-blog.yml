@@ -12,9 +12,10 @@ on:
     - cron: "0 23 */2 * *"
   workflow_dispatch:
 
+# Least privilege at the top level; the single job below opts into the
+# write scopes it actually needs.
 permissions:
-  contents: write
-  issues: write # for auto-issue on failure
+  contents: read
 
 concurrency:
   group: insights-publish
@@ -24,6 +25,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write # push the generated post
+      issues: write # auto-issue on failure
 
     steps:
       - name: Checkout
